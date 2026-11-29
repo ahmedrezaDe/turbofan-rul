@@ -1,0 +1,13 @@
+# Python virtual environment (each person makes their own)
+.venv/
+
+# Raw data is downloaded by scripts/download_data.py, so we don't store it in git
+data/
+
+# Python and Jupyter clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# macOS clutter
+.DS_Store
