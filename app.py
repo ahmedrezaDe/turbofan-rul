@@ -42,7 +42,7 @@ st.title("Jet Engine Remaining-Life Prediction")
 st.markdown(
     "Predicting how many flight cycles a turbofan engine has left before it fails, "
     "from its sensor readings. Data: NASA C-MAPSS (FD001), 100 simulated test engines. "
-    f"Model: Random Forest · [Code on GitHub]({REPO_URL})"
+    f"Model: Random Forest · [Code and analysis on GitHub]({REPO_URL})"
 )
 
 fleet_tab, engine_tab, about_tab = st.tabs(["Fleet overview", "Engine detail", "About the model"])

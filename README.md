@@ -3,6 +3,8 @@
 Predicting how many flights a turbofan engine has left before it fails, using NASA's public C-MAPSS dataset.
 This is **predictive maintenance**: fixing engines just before they would fail, instead of too early (wasted money) or too late (dangerous).
 
+**Live demo:** [turbofan--rul.streamlit.app](https://turbofan--rul.streamlit.app/)
+
 > 🚧 Work in progress. I'm building this in public, one step at a time.
 
 ## Progress
@@ -10,7 +12,7 @@ This is **predictive maintenance**: fixing engines just before they would fail, 
 - [x] Data exploration (`notebooks/01_explore_data.ipynb`)
 - [x] Baseline and first models (`notebooks/02_modelling.ipynb`)
 - [x] Streamlit dashboard (`app.py`)
-- [ ] Live demo link
+- [x] Live demo: [turbofan--rul.streamlit.app](https://turbofan--rul.streamlit.app/)
 
 ## Dashboard
 ![Dashboard: engine detail view](docs/dashboard.png)
