@@ -9,8 +9,14 @@ This is **predictive maintenance**: fixing engines just before they would fail, 
 - [x] Project setup and data download
 - [x] Data exploration (`notebooks/01_explore_data.ipynb`)
 - [x] Baseline and first models (`notebooks/02_modelling.ipynb`)
-- [ ] Streamlit dashboard (pick an engine, see its predicted remaining life)
+- [x] Streamlit dashboard (`app.py`)
 - [ ] Live demo link
+
+## Dashboard
+![Dashboard: engine detail view](docs/dashboard.png)
+
+- **Fleet overview:** all 100 test engines ranked by predicted remaining life, with a maintenance status and predicted-vs-true comparison
+- **Engine detail:** replay an engine's life cycle by cycle and watch the prediction converge on the true remaining life, alongside the sensors the model relies on most
 
 ## Results so far (FD001)
 | Model | Validation RMSE (engines 81–100) |
@@ -39,16 +45,19 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python scripts/download_data.py
-jupyter notebook
+jupyter notebook          # the analysis notebooks
+streamlit run app.py      # the dashboard
 ```
 
 ## Project structure
 ```
 turbofan-rul/
+├── app.py           # Streamlit dashboard
 ├── data/            # downloaded data (not stored in git)
+├── docs/            # images for this README
 ├── notebooks/       # step-by-step analysis
 ├── scripts/         # one-off helper scripts
-├── src/             # reusable code (data loading, later the model)
+├── src/             # reusable code: data loading and the model
 └── requirements.txt # Python libraries this project needs
 ```
 
