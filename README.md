@@ -8,10 +8,22 @@ This is **predictive maintenance**: fixing engines just before they would fail, 
 ## Progress
 - [x] Project setup and data download
 - [x] Data exploration (`notebooks/01_explore_data.ipynb`)
-- [ ] Baseline model
-- [ ] Improved model
+- [x] Baseline and first models (`notebooks/02_modelling.ipynb`)
 - [ ] Streamlit dashboard (pick an engine, see its predicted remaining life)
 - [ ] Live demo link
+
+## Results so far (FD001)
+| Model | Validation RMSE (engines 81–100) |
+|---|---|
+| Baseline: always guess the average | 41.5 |
+| Linear Regression | 21.2 |
+| **Random Forest** | **19.0** |
+| Random Forest + 10-flight rolling features | 19.8 (didn't help, so dropped) |
+
+**On NASA's 100 unseen test engines, the Random Forest is off by 17.4 flights on average (RMSE).**
+It's most accurate for engines close to failure, which is where maintenance decisions matter most.
+
+RUL is capped at 125 flights: a healthy engine with 300 flights left looks the same to the sensors as one with 200 left.
 
 ## The data
 NASA simulated 100 jet engines, each run until failure, while recording 21 sensors every flight cycle.

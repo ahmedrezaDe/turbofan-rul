@@ -49,19 +49,19 @@ def download_cmapss(force: bool = False) -> Path:
     """Download the dataset once and unpack it into data/raw/. Returns that folder."""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     if (DATA_DIR / "train_FD001.txt").exists() and not force:
-        print(f"Data already in {DATA_DIR}, skipping download.")
+        print(f"Data already in {DATA_DIR.relative_to(PROJECT_ROOT)}/, skipping download.")
         return DATA_DIR
 
     print("Downloading C-MAPSS (about 12 MB)...")
     response = requests.get(DATA_URL, timeout=120)
     response.raise_for_status()
     _extract_txt_files(response.content, DATA_DIR)
-    print(f"Done. Files saved in {DATA_DIR}")
+    print(f"Done. Files saved in {DATA_DIR.relative_to(PROJECT_ROOT)}/")
     return DATA_DIR
 
 
 def _read(path: Path) -> pd.DataFrame:
-    # Values are separated by spaces; lines end with extra spaces, so we keep only our 26 columns.
+    # Values are separated by spaces; lines end with extra spaces, so only the 26 named columns are kept.
     df = pd.read_csv(path, sep=r"\s+", header=None)
     df = df.iloc[:, : len(COLUMNS)]
     df.columns = COLUMNS
